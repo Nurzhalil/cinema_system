@@ -1,0 +1,2 @@
+package kino.cinema.ticket.repository;public class TicketService {
+}

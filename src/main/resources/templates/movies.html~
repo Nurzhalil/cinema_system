@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fff;
+            color: #333;
+            background-image: url('https://png.pngtree.com/thumb_back/fh260/background/20191113/pngtree-film-film-stage-blue-glitter-movie-background-image_322039.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 60px; /* Для отступа под хедер */
+        }
+
+        h1 {
+            margin-top: 20px;
+            font-size: 2.5em;
+            color: #1d0c37;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 100px; /* Отступ сверху для карточек фильмов */
+        }
+
+        li {
+            margin: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #0e0e0e;
+        }
+
+        img {
+            border: 2px solid #ddd; /* Серая рамка для фильмов */
+            border-radius: 10px;
+            width: 150px;
+            height: auto;
+        }
+
+        span {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* Header и меню */
+        header {
+            background-color: #0078D7;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000; /* Фиксируем хедер наверху */
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #0078D7;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            z-index: 1000; /* Фиксируем футер внизу */
+        }
+
+        /* фильмы */
+        .movie-card {
+            border: 2px solid #cc096a; /* Серая рамка для фильмов */
+            border-radius: 10px;
+            padding: 15px;
+            width: 200px;
+            text-align: center;
+            background-color: #318a95; /* Белый фон для карточек */
+        }
+
+        /* Адаптивные стили */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            img {
+                width: 120px;
+            }
+
+            nav ul li {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .movie-card {
+                width: 100%; /* Одинаковая ширина для всех карточек на мобильных устройствах */
+            }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Movies</h1>
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/cinemas">Cinemas</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+    </nav>
+</header>
+
+<ul>
+    <li th:each="movie : ${movies}">
+        <div class="movie-card">
+            <a th:href="@{/cinema/movies/{id}(id=${movie.id})}">
+                <img th:src="${movie.posterUrl}" alt="Movie Poster">
+                <span th:text="${movie.title}"></span>
+            </a>
+        </div>
+    </li>
+</ul>
+
+<footer>
+    <p>&copy; 2024 Your Company. All rights reserved.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление кинотеатрами</title>
+</head>
+<body>
+<h1>Управление кинотеатрами</h1>
+
+<h2>Список кинотеатров</h2>
+<ul>
+    <li th:each="cinema : ${cinemas}">
+        <span th:text="${cinema.name}"></span> - <span th:text="${cinema.address}"></span>
+        <form th:action="@{/superadmin/delete-cinema}" method="post" style="display:inline;">
+            <input type="hidden" th:value="${cinema.id}" name="id">
+            <button type="submit">Удалить</button>
+        </form>
+    </li>
+</ul>
+
+<h2>Добавить новый кинотеатр</h2>
+<form th:action="@{/superadmin/add-cinema}" method="post">
+    <label for="name">Название:</label>
+    <input type="text" id="name" name="name" required>
+    <label for="address">Адрес:</label>
+    <input type="text" id="address" name="address" required>
+    <button type="submit">Добавить</button>
+</form>
+</body>
+</html>

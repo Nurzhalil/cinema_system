@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url('https://artposter.com.ua/image/catalog/gallery/product_images/000842/flat/000842_flat.jpg'); /* Добавляем фон */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #fff; /* Белый фон */
+        }
+
+        h1 {
+            margin: 20px 0;
+            font-size: 2.5em;
+            color: #1d0c37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* Тень для контрастности */
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* Стили для ссылки и кнопок */
+        #auth-links {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        #auth-links a {
+            margin-left: 10px;
+            padding: 10px 20px;
+            font-size: 1em;
+            color: #fff;
+            background-color: #0078D7;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        #auth-links a:hover {
+            background-color: #005A9E;
+        }
+
+        .cinema-button {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+
+        .cinema-button button {
+            width: 150px; /* Одинаковая ширина для всех кнопок */
+            padding: 10px 15px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s;
+        }
+
+        .cinema-button button:hover {
+            background-color: #45A049;
+            transform: scale(1.05);
+        }
+
+        /* Стили для списка кинотеатров */
+        #cinema-list {
+            margin-top: 40px; /* Повышение высоты */
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.8); /* Белая прозрачная подложка для текста */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        #cinema-list a {
+            display: block;
+            margin: 5px 0;
+            font-size: 1.2em;
+            color: #0078D7;
+            transition: color 0.3s ease;
+        }
+
+        #cinema-list a:hover {
+            color: #005A9E;
+        }
+
+        /* Фон и адаптивность */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* Адаптивные стили */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+
+            #auth-links a {
+                font-size: 0.9em;
+                padding: 8px 15px;
+            }
+
+            .cinema-button button {
+                width: 100%; /* Одинаковая ширина для всех кнопок на мобильных устройствах */
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body class="container">
+<button><h1>Добро пожаловать!</h1></button>
+<h1>Кинотеатры</h1>
+
+<div id="cinema-list">
+    <!-- Кинотеатры будут отображаться здесь -->
+    <div th:each="cinema : ${cinemas}">
+        <a th:href="'/cinema/'+${cinema.id}+'/movies'" class="cinema-button">
+            <button th:text="${cinema.name}"></button>
+        </a>
+    </div>
+</div>
+
+<div id="auth-links">
+    <a href="/login">Войти</a>
+    <a href="/register">Регистрация</a>
+</div>
+
+<script>
+    fetch('/check-auth')
+        .then(response => response.json())
+        .then(data => {
+            if (data.authenticated) {
+                document.getElementById('login-link').style.display = 'none';
+                document.getElementById('register-link').style.display = 'none';
+                document.getElementById('dashboard-link').style.display = 'inline-block';
+            }
+        })
+        .catch(error => console.error('Error checking auth:', error));
+
+    fetch('/api/cinemas')
+        .then(response => response.json())
+        .then(data => {
+            const cinemaList = document.getElementById('cinema-list');
+            data.forEach(cinema => {
+                const link = document.createElement('a');
+                link.href = `/cinema/${cinema.id}/movies`; // Линка на страницу с фильмами
+                link.textContent = cinema.name;
+                cinemaList.appendChild(link);
+                cinemaList.appendChild(document.createElement('br'));
+            });
+        })
+        .catch(error => console.error('Error fetching cinemas:', error));
+</script>
+</body>
+</html>

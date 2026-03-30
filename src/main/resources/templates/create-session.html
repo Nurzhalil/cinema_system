@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Session</title>
+</head>
+<body>
+<h1>Add a New Session for <span th:text="${movie.title}"></span></h1>
+<form th:action="@{'/admin/cinema/' + ${movie.id} + '/sessions'}" method="post">
+    <label for="hall">Select Hall:</label>
+    <select id="hall" name="hall.id">
+        <option th:each="hall : ${halls}" th:value="${hall.id}" th:text="${hall.name}"></option>
+    </select>
+
+    <label for="date">Date:</label>
+    <input type="date" id="date" name="date" required />
+
+    <label for="time">Time:</label>
+    <input type="time" id="time" name="time" required />
+
+    <button type="submit">Add Session</button>
+</form>
+</body>
+</html>

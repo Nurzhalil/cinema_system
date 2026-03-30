@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель супер-админа</title>
+</head>
+<body>
+<h1>Панель супер-админа</h1>
+
+<h2>Список администраторов</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Email</th>
+        <th>Кинотеатр</th>
+        <th>Супер админ</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+    <tbody>
+    <!-- Заполняем данные из контроллера -->
+    <tr th:each="admin : ${admins}">
+        <td th:text="${admin.email}"></td>
+        <td th:text="${admin.cinemaId}"></td>
+        <td th:text="${admin.isSuperAdmin} ? 'Да' : 'Нет'"></td>
+        <td>
+            <form action="/superadmin/delete-admin" method="post" style="display:inline;">
+                <input type="hidden" name="adminId" th:value="${admin.id}">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+<h2>Добавить администратора</h2>
+<form action="/superadmin/admins" method="post">
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label for="cinemaId">Cinema:</label>
+    <select id="cinemaId" name="cinemaId">
+        <option value="">Select Cinema</option>
+        <option th:each="cinema : ${cinemas}" th:value="${cinema.id}" th:text="${cinema.name}"></option>
+    </select>
+
+    <label>
+        <input type="checkbox" name="isSuperAdmin"> Super Admin
+    </label>
+
+    <button type="submit">Add Admin</button>
+</form>
+
+    <br>
+    <label for="isSuperAdmin">Супер админ:</label>
+    <input type="checkbox" id="isSuperAdmin" name="isSuperAdmin">
+    <br>
+    <button type="submit">Добавить</button>
+</form>
+<a href="/superadmin">Назад</a>
+</body>
+</html>

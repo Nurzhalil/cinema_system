@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Movie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
+</head>
+<body>
+
+<div class="container mt-5">
+    <h1>Edit Movie</h1>
+    <form action="/movie-admin/movies/edit" method="post">
+        <input type="hidden" name="id" th:value="${movie.id}"> <!-- Hidden input for movie ID -->
+
+        <div class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" name="title" th:value="${movie.title}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="4" th:text="${movie.description}" required></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="duration" class="form-label">Duration (in minutes)</label>
+            <input type="number" class="form-control" id="duration" name="duration" th:value="${movie.duration}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="releaseDate" class="form-label">Release Date</label>
+            <input type="date" class="form-control" id="releaseDate" name="releaseDate" th:value="${movie.releaseDate}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="posterUrl" class="form-label">Poster URL</label>
+            <input type="url" class="form-control" id="posterUrl" name="posterUrl" th:value="${movie.posterUrl}">
+        </div>
+
+        <div class="mb-3">
+            <label for="genre" class="form-label">Genre</label>
+            <input type="text" class="form-control" id="genre" name="genre" th:value="${movie.genre}" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="trailerUrl" class="form-label">Trailer URL</label>
+            <input type="url" class="form-control" id="trailerUrl" name="trailerUrl" th:value="${movie.trailerUrl}">
+        </div>
+
+        <input type="hidden" name="cinemaId" th:value="${cinemaId}">
+
+        <button type="submit" class="btn btn-primary">Update Movie</button>
+        <a href="/movie-admin/movies" class="btn btn-secondary">Back to Movie List</a>
+    </form>
+</div>
+
+</body>
+</html>

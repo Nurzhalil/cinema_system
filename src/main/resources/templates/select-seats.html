@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Выберите места</title>
+</head>
+<body>
+<h1>Выберите свободные места</h1>
+<table>
+    <thead>
+    <tr>
+        <th>Место</th>
+        <th>Цвет</th>
+        <th>Статус</th>
+        <th>Действие</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="seat : ${availableSeats}">
+        <td th:text="${seat.seatNumber}"></td>
+        <td th:text="${seat.color}"></td>
+        <td th:text="${seat.status}"></td>
+        <td>
+            <a th:href="@{/cinemas/{cinemaId}/sessions/{sessionId}/book/{seatId}" th:attr="cinemaId=${cinemaId}, sessionId=${sessionId}, seatId=${seat.seatId}">Купить билет</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

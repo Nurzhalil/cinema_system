@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${movie.title}"></title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: #0078D7;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000; /* Фиксируем хедер наверху */
+        }
+
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #0078D7;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            z-index: 1000; /* Фиксируем футер внизу */
+        }
+
+        img {
+            width: 40%; /* Поставили изображение слева */
+            margin: 20px 20px 20px 0;
+            display: block;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .movie-details {
+            display: flex;
+            flex-direction: row;
+            margin-top: 100px; /* Чтобы контент не перекрывался хедером */
+        }
+
+        .movie-details div {
+            width: 50%; /* Делим экран пополам */
+            padding: 20px;
+        }
+
+        p {
+            margin: 10px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #0078D7;
+            color: white;
+        }
+
+        button {
+            background-color: #0078D7;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #005a9e;
+        }
+
+        a {
+            color: #0078D7;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: #0078D7;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .back-button:hover {
+            background-color: #005a9e;
+        }
+
+        .back-button::before {
+            content: "←";
+            margin-right: 8px;
+        }
+
+        .buy-button {
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1 th:text="${movie.title}"></h1>
+    <nav>
+        <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="/cinemas">Кинотеатры</a></li>
+            <li><a href="/about">О нас</a></li>
+            <li><a href="/login">Войти</a></li>
+            <li><a href="/register">Регистрация</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="movie-details">
+    <div>
+        <img th:src="${movie.posterUrl}" alt="Movie Poster">
+    </div>
+    <div>
+        <p><strong>Жанр:</strong> <span th:text="${movie.genre}"></span></p>
+        <p><strong>Продолжительность:</strong> <span th:text="${movie.duration}"></span> минут</p>
+        <p><strong>Дата выпуска:</strong> <span th:text="${movie.releaseDate}"></span></p>
+        <p><strong>Описание:</strong></p>
+        <p th:text="${movie.description}"></p>
+    </div>
+</div>
+
+<h2>Сеансы</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Зал</th>
+        <th>Дата</th>
+        <th>Время</th>
+        <th>Действие</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <tr th:each="session : ${sessions}">
+        <td th:text="${session.hall.name}"></td>
+
+
+        <td class="buy-button">
+            <form action="/tickets/choose-seat/purchase/2" method="get">
+                <button type="submit">Купить билет</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<a th:href="@{'/cinema/' + ${cinemaId} + '/movies'}" class="back-button">Назад</a>
+
+<footer>
+    <p>&copy; 2024 Ваша Компания. Все права защищены.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Выбор мест</title>
+</head>
+<body>
+<h1>Выберите место</h1>
+<form th:action="@{'/tickets/choose-seat/' + ${hallIe}}" method="post">
+    <input type="hidden" name="hallId" value="${hallId}">
+    <input type="hidden" name="sessionId" value="1"> <!-- ID текущего сеанса -->
+
+    <table>
+        <tr>
+            <th>Ряд</th>
+            <th>Место</th>
+            <th>Выбрать</th>
+        </tr>
+        <c:forEach var="seat" items="${availableSeats}">
+            <tr>
+                <td>${seat.rowNumber}</td>
+                <td>${seat.seatNumber}</td>
+                <td>
+                    <input type="radio" name="seatId" value="${seat.id}" required>
+                </td>
+            </tr>
+        </c:forEach>
+    </table>
+
+    <label for="buyerName">Имя:</label>
+    <input type="text" id="buyerName" name="buyerName" required>
+
+    <label for="buyerEmail">Email:</label>
+    <input type="email" id="buyerEmail" name="buyerEmail" required>
+
+    <button type="submit">Купить билет</button>
+</form>
+
